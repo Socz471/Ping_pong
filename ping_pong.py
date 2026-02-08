@@ -12,24 +12,31 @@ clock = time.Clock()
 
 #Классы
 class Plathorm(sprite.Sprite):
-    def __init__(self, x_cor, y_cor, image, size_x, size_y, enemy):
+    def __init__(self, x_cor, y_cor, picture, size_x, size_y, enemy):
         super().__init__()
-        self.image = transform.scale(image.load(image), (size_x, size_y))
+        self.image = transform.scale(image.load(picture), (size_x, size_y))
         self.rect = self.image.get_rect()
         self.rect.x = x_cor
         self.rect.y = y_cor
         self.enemy = enemy
 
+    def draw(self):
+        window.blit(self.image, (self.rect.x, self.rect.y))
+
     def moving(self):
         keys = key.get_pressed()
-        if keys[K_w] and self.rect.y >= 0 and not self.enemy:
-            rect.y += 6
-        if keys[K_s] and self.rect.y <= 500 and not self.enemy:
-            rect.y -= 6
-        if keys[K_UP] and self.rect.y <= 0 and self.enemy:
-            rect.y += 6
-        if keys[K_DOWN] and self.rect.y <= 500 and self.enemy:
-            rect.y -= 6
+        if keys[K_w] and self.rect.y >= 15 and not self.enemy:
+            self.rect.y -= 6
+        if keys[K_s] and self.rect.y <= 360 and not self.enemy:
+            self.rect.y += 6
+        if keys[K_UP] and self.rect.y >= 15 and self.enemy:
+            self.rect.y -= 6
+        if keys[K_DOWN] and self.rect.y <= 360 and self.enemy:
+            self.rect.y += 6
+
+#Обьекты
+left_pl = Plathorm(30, 15, 'Платформа1.png', 30, 125, 0)
+right_pl = Plathorm(660, 15, 'Платформа1.png', 30, 125, 1)
 
 #Игровой цикл
 game = 1 
@@ -39,6 +46,10 @@ while game:
             game = 0
 
     window.blit(background, (0, 0))
+    left_pl.draw()
+    right_pl.draw()
+    right_pl.moving()
+    left_pl.moving()
     display.update()
     clock.tick(fps)
     
